@@ -1,0 +1,39 @@
+# Compilación
+target/
+build/
+out/
+*.class
+
+# Configuración del IDE (las Run Configurations pueden contener contraseñas)
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.sts4-cache/
+
+# Secretos y configuración local
+.env
+.env.*
+application-local.properties
+application-local.yml
+
+# Comprobantes subidos desde la aplicación
+facturas/
+
+# Logs y archivos del sistema operativo
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Material de trabajo que no debe publicarse
+*.pdf
+*.zip
+codigo_*.txt
+
+# Se conserva el Maven Wrapper, si el proyecto lo incluye
+!.mvn/wrapper/maven-wrapper.jar

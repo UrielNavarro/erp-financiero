@@ -1,0 +1,84 @@
+<!-- static/html/proveedores.html -->
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="text-dark m-0">Catálogo de Proveedores</h3>
+    <button class="btn btn-dark" id="btn-nuevo-proveedor">+ Nuevo Proveedor</button>
+</div>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body p-3 bg-light rounded">
+        <label for="input-busqueda-proveedores" class="form-label small text-secondary mb-1">Buscador</label>
+        <input type="text" class="form-control" id="input-busqueda-proveedores" placeholder="Buscar por Nombre (Alias), Razón Social o RFC...">
+    </div>
+</div>
+
+<div class="card shadow-sm overflow-hidden">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-dark">
+            <tr>
+                <th>Nombre (Alias)</th>
+                <th>RFC</th>
+            </tr>
+            </thead>
+            <tbody id="tbody-proveedores">
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+        <span id="info-paginacion" class="small text-muted"></span>
+        <ul id="paginacion-proveedores" class="pagination pagination-sm mb-0">
+        </ul>
+    </div>
+</div>
+
+<!-- Los eventos de los botones se enlazan en proveedores.js (configurarEventosProveedores). -->
+<!-- Los maxlength coinciden con los límites que valida el backend. -->
+<div class="modal fade" id="modal-proveedor" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title" id="modal-title">Proveedor</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-proveedor">
+                    <input type="hidden" id="prov-id">
+                    <input type="hidden" id="prov-version">
+
+                    <div class="mb-3">
+                        <label class="form-label label-req">Nombre (Alias)</label>
+                        <input type="text" class="form-control" id="prov-nombre" maxlength="150">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label label-req">RFC</label>
+                        <input type="text" class="form-control text-uppercase" id="prov-rfc" maxlength="13">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Razón Social</label>
+                        <input type="text" class="form-control" id="prov-razon-social" maxlength="200">
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Teléfono</label>
+                            <input type="text" class="form-control" id="prov-telefono" maxlength="20">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Correo</label>
+                            <input type="email" class="form-control" id="prov-correo" maxlength="100">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer d-flex justify-content-between">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" id="btn-volver">Volver</button>
+                <div>
+                    <button type="button" class="btn btn-outline-danger" id="btn-eliminar">Eliminar</button>
+                    <button type="button" class="btn btn-outline-dark" id="btn-cancelar">Cancelar</button>
+                    <button type="button" class="btn btn-dark" id="btn-editar">Editar</button>
+                    <button type="button" class="btn btn-dark" id="btn-guardar">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

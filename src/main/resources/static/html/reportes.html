@@ -1,0 +1,81 @@
+<!-- static/html/reportes.html -->
+
+<div id="vista-reportes" class="w-100">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="text-dark m-0">Módulo de Reportes</h3>
+        <div class="d-flex align-items-center gap-2">
+            <label for="filtro-anio-reportes" class="form-label small text-secondary mb-0">Año Fiscal</label>
+            <select id="filtro-anio-reportes" class="form-select" style="width: 120px;"></select>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white">
+            <h5 class="m-0">Reporte de Compras</h5>
+        </div>
+        <div class="card-body">
+            <ul class="nav nav-tabs" id="tabs-reportes" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="tab-mensual-btn" data-bs-toggle="tab" data-bs-target="#tab-mensual" type="button" role="tab">Mensual</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab-proveedor-btn" data-bs-toggle="tab" data-bs-target="#tab-proveedor" type="button" role="tab">Por Proveedor</button>
+                </li>
+            </ul>
+
+            <div class="tab-content pt-3">
+                <div class="tab-pane fade show active" id="tab-mensual" role="tabpanel">
+                    <div class="reportes-tabla-borde">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-dark">
+                                <tr>
+                                    <th>Mes</th>
+                                    <th class="text-end">Compras</th>
+                                    <th class="text-end">Subtotal</th>
+                                    <th class="text-end">IVA</th>
+                                    <th class="text-end">Total</th>
+                                    <th class="text-end">Pendientes</th>
+                                    <th class="text-end">Por Pagar</th>
+                                </tr>
+                                </thead>
+                                <tbody id="tbody-reporte-mensual"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="tab-proveedor" role="tabpanel">
+                    <div class="mb-2">
+                        <input type="text" id="input-busqueda-matriz" class="form-control" placeholder="Buscar proveedor en la matriz...">
+                    </div>
+                    <div class="reportes-tabla-borde">
+                        <div class="table-responsive reportes-scroll">
+                            <table class="table table-hover align-middle mb-0 tabla-matriz-proveedores">
+                                <thead class="table-dark">
+                                <tr>
+                                    <th class="col-proveedor-sticky">Proveedor</th>
+                                    <th class="text-end">Ene</th>
+                                    <th class="text-end">Feb</th>
+                                    <th class="text-end">Mar</th>
+                                    <th class="text-end">Abr</th>
+                                    <th class="text-end">May</th>
+                                    <th class="text-end">Jun</th>
+                                    <th class="text-end">Jul</th>
+                                    <th class="text-end">Ago</th>
+                                    <th class="text-end">Sep</th>
+                                    <th class="text-end">Oct</th>
+                                    <th class="text-end">Nov</th>
+                                    <th class="text-end">Dic</th>
+                                    <th class="text-end">Subtotal Anual</th>
+                                </tr>
+                                </thead>
+                                <tbody id="tbody-matriz-proveedores"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

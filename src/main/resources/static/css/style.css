@@ -1,0 +1,129 @@
+/* static/css/style.css */
+
+body {
+    background-color: #f8f9fa;
+    color: #212529;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Indicador de campo obligatorio */
+.required-field::after {
+    content: " *";
+    color: #dc3545; /* Rojo Bootstrap */
+    font-weight: bold;
+}
+
+/* Apariencia de campos en modo lectura (ReadOnly) */
+.form-control[readonly] {
+    background-color: #e9ecef;
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+/* Botones y tablas estándar */
+.table-hover tbody tr:hover {
+    background-color: #f1f3f5;
+    cursor: pointer;
+}
+
+/* Semáforo de Estatus (Triángulos en la esquina de las celdas para Compras) */
+.celda-estatus {
+    position: relative;
+    font-weight: bold;
+}
+
+.esquina-estatus {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+}
+
+/* Colores de los triángulos basados en el estatus */
+.esquina-estatus.pagada { border-bottom: 12px solid #198754; }    /* success */
+.esquina-estatus.pendiente { border-bottom: 12px solid #ffc107; } /* warning */
+.esquina-estatus.cancelada { border-bottom: 12px solid #6c757d; } /* secondary */
+
+/*
+ * Contenedor principal: amplía el ancho de los catálogos y define márgenes laterales e inferior
+ * consistentes.
+ */
+#app-content {
+    max-width: 1600px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-bottom: 2rem;
+}
+
+/* Color naranja de identidad para elementos relacionados con Archivo XML.
+   Bootstrap no trae una utilidad nativa para este color. */
+.text-orange {
+    color: #fd7e14;
+}
+
+/* ==========================================
+   Módulo de Reportes
+   ========================================== */
+
+/* Pestañas Mensual / Por Proveedor: la seleccionada en negro y negritas,
+   las demás en gris y sin negritas. */
+#tabs-reportes .nav-link {
+    color: #6c757d;
+    font-weight: normal;
+    border: none;
+    border-bottom: 2px solid transparent;
+}
+
+#tabs-reportes .nav-link:hover {
+    color: #212529;
+}
+
+#tabs-reportes .nav-link.active {
+    color: #212529;
+    font-weight: bold;
+    background-color: transparent;
+    border-bottom: 2px solid #212529;
+}
+
+/* Borde exterior + esquinas redondeadas para las tablas del módulo de
+   Reportes (laterales, inferior y esquinas; el borde superior lo define
+   visualmente el propio encabezado oscuro de la tabla). */
+.reportes-tabla-borde {
+    border-left: 1px solid #dee2e6;
+    border-right: 1px solid #dee2e6;
+    border-bottom: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+/*
+ * Altura máxima de la matriz de proveedores (aprox. 13 filas); a partir de ahí usa scroll
+ * vertical interno.
+ */
+.reportes-scroll {
+    max-height: 560px;
+    overflow-y: auto;
+}
+
+/* Columna "Proveedor" fija durante el desplazamiento horizontal de la matriz */
+.tabla-matriz-proveedores th.col-proveedor-sticky,
+.tabla-matriz-proveedores td.col-proveedor-sticky {
+    position: sticky;
+    left: 0;
+    min-width: 220px;
+    z-index: 1;
+}
+
+.tabla-matriz-proveedores thead th.col-proveedor-sticky {
+    background-color: #212529; /* Coincide con .table-dark del encabezado */
+}
+
+.tabla-matriz-proveedores tbody td.col-proveedor-sticky {
+    background-color: #fff;
+}
+
+.tabla-matriz-proveedores.table-hover tbody tr:hover td.col-proveedor-sticky {
+    background-color: #f1f3f5; /* Coincide con el hover de .table-hover */
+}
