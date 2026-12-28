@@ -178,7 +178,6 @@ Estas credenciales son ficticias y solo para un entorno local.
 Es un proyecto de portafolio pensado para ejecutarse en local. **No está desplegado en producción** ni preparado para exponerse a internet.
 
 - La protección CSRF está deshabilitada.
-- El identificador de sesión no se renueva al iniciar sesión.
 - No hay roles ni pantalla de administración de usuarios.
 - Los adjuntos se validan por extensión, no por contenido.
 - El esquema se genera con `ddl-auto=update`; no hay migraciones versionadas.

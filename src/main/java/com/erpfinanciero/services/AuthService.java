@@ -50,6 +50,10 @@ public class AuthService {
         Authentication autenticacion = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(dto.getCorreo(), dto.getContrasenia()));
 
+        if (request.getSession(false) != null) {
+            request.changeSessionId();
+        }
+
         SecurityContext contexto = SecurityContextHolder.createEmptyContext();
         contexto.setAuthentication(autenticacion);
         SecurityContextHolder.setContext(contexto);
